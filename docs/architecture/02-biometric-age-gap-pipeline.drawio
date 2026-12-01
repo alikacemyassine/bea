@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Biometric and Age-Gap Pipeline" id="bea-bio-02">
+    <mxGraphModel dx="1420" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="760" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="BEA SECURE+ — CNIBE Forensics, Passive PAD &amp; Age-Adaptive Biometric Pipeline" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="960" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- TOP TRACK: CNIBE -->
+        <mxCell id="id_cap" value="CNIBE Front + Back Capture&#xa;Live Video / Camera Stream" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="id_qg" value="OpenCV Card Quality Gate&#xa;Brightness 55..215 · Blur &gt;=65&#xa;Glare &lt;=3.5% · 4-pt ISO Warp" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="100" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="id_ocr" value="Deep OCR &amp; MRZ Forensics&#xa;nemotron-parse / Gemini&#xa;18-Digit NIN · TD1 MRZ 7,3,1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="100" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="id_crop" value="Left-Zone Portrait Crop (0..48%)&#xa;YuNet -&gt; RetinaFace -&gt; OpenCV&#xa;Skips Right Hologram Ghost" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="920" y="100" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- BOTTOM TRACK: LIVE SELFIE (wide 90px gap before Top-K so PASS pill clears cleanly!) -->
+        <mxCell id="sf_cap" value="Live Selfie Capture&#xa;Active Cue (Blink / Turn / Center)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sf_qg" value="Selfie Frame Quality Gate&#xa;Width 0.18..0.72 · Shadow &lt;=45&#xa;Blur &gt;=35 · Eye Roll &lt;=0.22" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="240" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sf_pad" value="Passive Anti-Spoofing (PAD)&#xa;MiniFASNetV2 + MiniFASNetV1SE&#xa;Spoof -&gt; SPOOF_REJECTED" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#111111;strokeColor=#000000;strokeWidth=1.5;fontColor=#ffffff;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="240" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sf_fuse" value="Top-K Sharpness Fusion&#xa;L2-Norm 512-d Full Face +&#xa;Periocular (Top 55%) Vectors" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="920" y="240" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- AGE-GAP DECISION HUB -->
+        <mxCell id="dec_age" value="age_at_issue &lt; 18&#xa;OR card_age &gt;= 7y?" style="rhombus;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="380" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- WIDE-SPACED BRANCHES -->
+        <mxCell id="path_a" value="Path A · SIMILAR_AGE&#xa;GhostFaceNet (0.65) or ArcFace (0.68)&#xa;+ Strict Facenet512 (0.30) Co-Verifier" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="400" y="540" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="path_b" value="Path B · YOUTH_TO_ADULT / AGED&#xa;Periocular + Vision LLM Forensics&#xa;Guardrail (dist&lt;=0.78 | peri&lt;=0.72) -&gt; Review" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="540" width="290" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ENROLL VAULT -->
+        <mxCell id="vault_out" value="AES-256-GCM Vault&#xa;data/vault/&lt;uid&gt;.enc&#xa;(12B Nonce · user_id AAD)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="640" width="200" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- TOP EDGES -->
+        <mxCell id="f1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="id_cap" target="id_qg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="id_qg" target="id_ocr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="id_ocr" target="id_crop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- BOTTOM TRACK EDGES -->
+        <mxCell id="f4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_cap" target="sf_qg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_qg" target="sf_pad">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" value="PASS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_pad" target="sf_fuse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- TO DECISION DIAMOND (outer right corridor for ID Crop + DOB/Issue Dates) -->
+        <mxCell id="f7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_fuse" target="dec_age">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" value="Portrait + Dates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#555555;strokeWidth=1.4;dashed=1;endArrow=open;endFill=0;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="id_crop" target="dec_age">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="135" />
+              <mxPoint x="1250" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DIAMOND STRAIGHT LOWER-EDGE EXITS (per xml-authoring.md pitfall rule: no elbow across diamond!) -->
+        <mxCell id="f9" value="No" style="edgeStyle=none;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.25;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec_age" target="path_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" value="Yes" style="edgeStyle=none;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontStyle=1;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.75;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec_age" target="path_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PATHS TO VAULT -->
+        <mxCell id="f11" value="MATCH" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="path_a" target="vault_out">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="545" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f12" value="MATCH / GRAY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="path_b" target="vault_out">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1225" y="685" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

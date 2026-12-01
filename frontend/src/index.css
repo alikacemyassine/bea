@@ -1,0 +1,27 @@
+@import "../tokens/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-family-body);
+    color: var(--colors-fg-primary);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.bea-world-debit-card {
+  background: linear-gradient(135deg, #232730 0%, #14161b 52%, #0a0b0e 100%);
+  box-shadow: 0 12px 28px rgba(7, 26, 56, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}

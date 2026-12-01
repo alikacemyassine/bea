@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="KYC and Multimodal Risk Engine" id="bea-kyc-03">
+    <mxGraphModel dx="1420" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="620" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="BEA SECURE+ — 5-Document KYC Forensics, RAG Interview &amp; 3-Way Risk Engine" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="960" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ROW 1: 100px wide corridors between nodes so edge labels never clip! -->
+        <mxCell id="k_docs" value="5 Supporting KYC PDFs&#xa;Residence · Birth S12 · Sonelgaz&#xa;Work/Payslip · BEA KYC Form" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ocr" value="200-DPI Render &amp; OCR Forensics&#xa;SHA-256 doc_cache · 2-Column Parser&#xa;Stamps, Signatures &amp; Reprint Check" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="370" y="100" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="k_rag" value="ChromaDB Customer RAG&#xa;all-MiniLM-L6-v2 Embeddings&#xa;(JSON Fallback Store in db/)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="95" width="240" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="k_qgen" value="Dynamic Survey Generator&#xa;3 Identity Questions (iq1..iq3)&#xa;Grounded expected_fact Hints" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="100" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ROW 2: VOICE, EXPRESSION & 3-WAY RISK -->
+        <mxCell id="k_voice" value="Multimodal Voice Interview&#xa;Kokoro-ONNX TTS + Whisper STT&#xa;Turns t1..t3 Paired Q&amp;A Log" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="270" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="k_fer" value="Facial Stress Telemetry&#xa;DeepFace 7-Class FER CNN&#xa;fear / angry / disgust per Turn" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="720" y="270" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="k_eval" value="3-Way Weighted Risk Evaluator&#xa;40% Document &amp; MRZ Forensics&#xa;40% Biometric &amp; Age-Gap Score&#xa;20% Q&amp;A Truth (75%) + Stress (25%)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#111111;strokeColor=#000000;strokeWidth=1.5;fontColor=#ffffff;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="265" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="k_db" value="Onboarding Record &amp; Audit&#xa;data/bea.db + reports/*.json&#xa;/admin Investigation Cockpit" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="265" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- VERDICT OUTCOMES -->
+        <mxCell id="v_acc" value="ACCEPTED&#xa;score &gt;= 75, 0 doc anomalies,&#xa;truth &gt;= 0.65 -&gt; ACTIVE" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v_rev" value="NEEDS_MANUAL_REVIEW&#xa;Gray-Zone Age Gap or Moderate&#xa;Stress -&gt; Officer Queue (/admin)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="365" y="450" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="v_rej" value="REJECTED&#xa;Spoof, Bad MRZ, Reprint Anomaly,&#xa;or Mismatch -&gt; Hard Gate" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;dashed=1;fontColor=#111111;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="450" width="260" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="c1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_docs" target="k_ocr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_ocr" target="k_rag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_rag" target="k_qgen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_qgen" target="k_voice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Frames" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_voice" target="k_fer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="20% Q&amp;A" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_fer" target="k_eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="40% Docs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_ocr" target="k_eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="Save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_eval" target="k_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_eval" target="v_acc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="433" y="410" />
+              <mxPoint x="170" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_eval" target="v_rev">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;endSize=8;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_eval" target="v_rej">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="558" y="410" />
+              <mxPoint x="820" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

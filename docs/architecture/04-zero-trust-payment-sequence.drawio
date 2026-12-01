@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram id="seqlayout" name="BEA SECURE+ Zero-Trust Payment Sequence">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="seq_title" value="BEA SECURE+ — Zero-Trust Biometric Challenge &amp; Payment Sequence" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="10" y="15" width="860" height="35" as="geometry" /></mxCell><mxCell id="client" value="Mobile Client&#10;(React SPA)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;convertToSvg=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fillColor=#f5f5f5;strokeColor=#111111;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="5.0" y="80.0" width="170.0" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="bio" value="Biometric Guard&#10;(/api/v1/biometric)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;convertToSvg=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fillColor=#f5f5f5;strokeColor=#111111;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345.0" y="80.0" width="170.0" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="vault" value="AES-256-GCM Vault&#10;(template_vault.py)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;convertToSvg=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fillColor=#f5f5f5;strokeColor=#111111;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="685.0" y="80.0" width="170.0" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" value="Payments API&#10;(/api/v1/payments)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;convertToSvg=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fillColor=#f5f5f5;strokeColor=#111111;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1025.0" y="80.0" width="170.0" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="SQLite Ledger&#10;(data/bea.db)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;convertToSvg=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fillColor=#f5f5f5;strokeColor=#111111;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1365.0" y="80.0" width="170.0" height="870" as="geometry" />
+        </mxCell>
+        <mxCell id="act0" value="" style="html=1;convertToSvg=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;fillColor=#ffffff;" vertex="1" parent="db">
+          <mxGeometry x="80" y="140" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="act1" value="" style="html=1;convertToSvg=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;fillColor=#ffffff;" vertex="1" parent="bio">
+          <mxGeometry x="80" y="90" width="10" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="act2" value="" style="html=1;convertToSvg=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;fillColor=#ffffff;" vertex="1" parent="vault">
+          <mxGeometry x="80" y="340" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="act3" value="" style="html=1;convertToSvg=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;fillColor=#ffffff;" vertex="1" parent="bio">
+          <mxGeometry x="80" y="290" width="10" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="act4" value="" style="html=1;convertToSvg=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;fillColor=#ffffff;" vertex="1" parent="db">
+          <mxGeometry x="80" y="680" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="act5" value="" style="html=1;convertToSvg=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;fillColor=#ffffff;" vertex="1" parent="pay">
+          <mxGeometry x="80" y="560" width="10" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="m0" value="1. POST /challenge (recipient, amount, tx_type)" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;exitX=0.5;exitY=0.1034;entryX=0;entryY=0.0;" edge="1" parent="1" source="client" target="act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="2. Store 90s nonce + tx_hash = SHA-256(...)" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;exitX=1;exitY=0.3333;entryX=0;entryY=0.0;" edge="1" parent="1" source="act1" target="act0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="saved challenge row" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;strokeColor=#111111;fontColor=#111111;exitX=0;exitY=1.0;entryX=1;entryY=0.6667;" edge="1" parent="1" source="act0" target="act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" value="3. {challenge_id, nonce, active_cue}" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;strokeColor=#111111;fontColor=#111111;exitX=0;exitY=1.0;entryX=0.5;entryY=0.2759;" edge="1" parent="1" source="act1" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="4. POST /verify (nonce + live camera frames)" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;exitX=0.5;exitY=0.3333;entryX=0;entryY=0.0;" edge="1" parent="1" source="client" target="act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="5. Load &lt;user_id&gt;.enc (AAD = user_id)" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;exitX=1;exitY=0.2273;entryX=0;entryY=0.0;" edge="1" parent="1" source="act3" target="act2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" value="decrypted 512-d unit vector" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;strokeColor=#111111;fontColor=#111111;exitX=0;exitY=1.0;entryX=1;entryY=0.4545;" edge="1" parent="1" source="act2" target="act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" value="6. MiniFASNet PAD + cosine match + used=1" style="html=1;convertToSvg=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;endArrow=block;edgeStyle=orthogonalEdgeStyle;elbow=horizontal;curved=0;rounded=0;exitX=1;exitY=0.6818;entryX=1;entryY=0.8182;" edge="1" parent="1" source="act3" target="act3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="525.0" y="520.0" /><mxPoint x="525.0" y="550.0" /></Array>
+          <mxPoint x="14" y="0" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="7. Signed JWT tx_auth_token (90s TTL)" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;strokeColor=#111111;fontColor=#111111;exitX=0;exitY=1.0;entryX=0.5;entryY=0.5862;" edge="1" parent="1" source="act3" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="8. POST /qr/pay or /p2p (tx_auth_token, otp?)" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;exitX=0.5;exitY=0.6437;entryX=0;entryY=0.0;" edge="1" parent="1" source="client" target="act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" value="9. Verify tx_hash, ACTIVE, freeze=0, &gt;=20k OTP" style="html=1;convertToSvg=1;align=left;verticalAlign=middle;labelBackgroundColor=#ffffff;endArrow=block;edgeStyle=orthogonalEdgeStyle;elbow=horizontal;curved=0;rounded=0;exitX=1;exitY=0.2273;entryX=1;entryY=0.3636;" edge="1" parent="1" source="act5" target="act5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1205.0" y="690.0" /><mxPoint x="1205.0" y="720.0" /></Array>
+          <mxPoint x="14" y="0" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="10. Atomic debit/credit + receipt_json" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;exitX=1;exitY=0.5455;entryX=0;entryY=0.0;" edge="1" parent="1" source="act5" target="act4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m12" value="tx_id + updated balance" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;strokeColor=#111111;fontColor=#111111;exitX=0;exitY=1.0;entryX=1;entryY=0.7727;" edge="1" parent="1" source="act4" target="act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m13" value="11. 200 OK COMPLETED + Receipt" style="html=1;convertToSvg=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;strokeColor=#111111;fontColor=#111111;exitX=0;exitY=1.0;entryX=0.5;entryY=0.8966;" edge="1" parent="1" source="act5" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

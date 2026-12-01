@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+venv/
+env/
+.venv/
+
+# Node & Frontend build outputs
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+*.local
+
+# Environments, secrets, keys & TLS certificates
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+
+# Local runtime, vector DB, databases & generated reports
+runtime/
+db/
+reports/
+transcripts/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Keep only synthetic/demo TTS clips required by automated tests; exclude all user scans, vaults, & videos
+data/*
+!data/tts_cache/
+data/tts_cache/*
+!data/tts_cache/karim_demo/
+!data/tts_cache/karim_demo_fr/
+
+# Large model weights, videos & archives
+*.onnx
+*.bin
+*.h5
+*.pb
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.mov
+*.MOV
+*.mp4
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

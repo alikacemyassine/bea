@@ -1,0 +1,27 @@
+# Core & existing hackathon dependencies
+pymupdf
+pillow
+openai
+chromadb
+sentence-transformers
+faster-whisper
+sounddevice
+numpy
+kokoro-onnx
+soundfile
+deepface
+tf-keras
+opencv-python
+python-dotenv
+fpdf2
+
+# BEA Mobile Banking API, Biometrics & Security
+fastapi
+uvicorn[standard]
+python-multipart
+cryptography
+pyjwt
+unidecode
+pydantic-settings
+pytest
+httpx

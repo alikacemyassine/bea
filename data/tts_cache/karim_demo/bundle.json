@@ -1,0 +1,46 @@
+{
+  "user_id": "karim_demo",
+  "first_name": "Karim",
+  "lang": "en",
+  "intro": {
+    "text": "Hello Karim, thank you for submitting your BEA documents. Let's quickly confirm a few details.",
+    "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo\\intro.mp3"
+  },
+  "questions": [
+    {
+      "id": "iq1",
+      "category": "birth_identity",
+      "text": "Can you please confirm your date of birth and the wilaya where you were born?",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo\\q1.mp3"
+    },
+    {
+      "id": "iq2",
+      "category": "residence_context",
+      "text": "Could you tell me the street name and apartment number from your registered address?",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo\\q2.mp3"
+    },
+    {
+      "id": "iq3",
+      "category": "purpose_or_employment",
+      "text": "What is your current occupation and what is the primary reason for opening an account with Banque Exterieure d'Algerie?",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo\\q3.mp3"
+    }
+  ],
+  "acks": [
+    {
+      "turn": 1,
+      "text": "Thank you, Karim. Let's move to the next question.",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo\\ack_1.mp3"
+    },
+    {
+      "turn": 2,
+      "text": "Thank you, Karim. Just one final question.",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo\\ack_2.mp3"
+    },
+    {
+      "turn": 3,
+      "text": "Thank you very much, Karim. All your answers are recorded and we are completing your verification now.",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo\\ack_3.mp3"
+    }
+  ]
+}

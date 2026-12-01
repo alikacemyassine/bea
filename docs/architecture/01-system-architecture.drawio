@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="System Architecture" id="bea-sys-01">
+    <mxGraphModel dx="1380" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="900" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="BEA SECURE+ — Modular 4-Layer System &amp; API Architecture" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="90" y="20" width="760" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="badge" value="1st Place TECHNOCRAFT (GDG ENSIA x BEA) · HTTPS :8443" style="rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;align=center;verticalAlign=middle;fontFamily=Courier New;fontSize=10;fontStyle=1;fillColor=#f5f5f5;strokeColor=#111111;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="940" y="25" width="390" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT-HEADER HORIZONTAL SWIMLANES (shifted x=90 so left outer bus at x=30 clears all labels!) -->
+        <!-- SWIMLANE 1: CLIENT -->
+        <mxCell id="lane_client" value="01 · CLIENT&#xa;(React SPA)" style="swimlane;horizontal=0;startSize=90;rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#111111;swimlaneFillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#ffffff;fontFamily=Arial;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="80" width="1240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mob" value="Customer Mobile Banking SPA (AR / FR / EN)&#xa;Guided CNIBE Front/Back · Liveness Selfie · 5 KYC Docs · Voice Q&amp;A · Wallet &amp; QR Pay" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_client">
+          <mxGeometry x="120" y="20" width="590" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_adm" value="Enterprise Compliance Portal (/admin)&#xa;3-Way Risk Verdict · Portrait vs Selfie Zoom · 7-Doc OCR · Audit Controls" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_client">
+          <mxGeometry x="760" y="20" width="450" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- SWIMLANE 2: FASTAPI -->
+        <mxCell id="lane_api" value="02 · API&#xa;(FastAPI)" style="swimlane;horizontal=0;startSize=90;rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#111111;swimlaneFillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#ffffff;fontFamily=Arial;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="270" width="1240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="r_auth" value="Auth &amp; Device RBAC&#xa;/api/v1/auth/*&#xa;PBKDF2 120k · 2FA · Lock" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_api">
+          <mxGeometry x="120" y="20" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="r_onb" value="Onboarding Engine&#xa;/api/v1/onboarding/*&#xa;ID · Selfie · Docs · Truth" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_api">
+          <mxGeometry x="380" y="20" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="r_bio" value="Biometric Auth Service&#xa;/api/v1/biometric/*&#xa;90s Nonce -&gt; tx_auth_token" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#111111;strokeColor=#000000;strokeWidth=1.5;fontColor=#ffffff;fontFamily=Arial;fontSize=11;fontStyle=1;" vertex="1" parent="lane_api">
+          <mxGeometry x="650" y="20" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="r_led" value="Wallet, Payments &amp; Admin&#xa;/wallet · /payments · /admin&#xa;Atomic DZD · 20k OTP · Audit" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_api">
+          <mxGeometry x="990" y="20" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- SWIMLANE 3: AI CORE -->
+        <mxCell id="lane_ai" value="03 · AI CORE&#xa;(pipeline/&#xa;&amp; audio/)" style="swimlane;horizontal=0;startSize=90;rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#111111;swimlaneFillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#ffffff;fontFamily=Arial;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="470" width="1240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="a_id" value="ID Forensics &amp; OCR&#xa;OpenCV Blur/Glare/Warp&#xa;nemotron-parse · TD1 MRZ" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_ai">
+          <mxGeometry x="120" y="20" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_kyc" value="KYC Docs &amp; Risk Engine&#xa;extractor.py · DeepFace FER&#xa;evaluator.py (40/40/20)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_ai">
+          <mxGeometry x="380" y="20" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_bio" value="Face &amp; Age-Gap AI&#xa;YuNet · MiniFASNet PAD&#xa;GhostFaceNet/ArcFace + VLM" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_ai">
+          <mxGeometry x="650" y="20" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_aud" value="Local Speech Stack&#xa;Kokoro-ONNX (24kHz TTS)&#xa;faster-whisper (base int8)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_ai">
+          <mxGeometry x="990" y="20" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- SWIMLANE 4: STORAGE -->
+        <mxCell id="lane_store" value="04 · DATA&#xa;&amp; CRYPTO" style="swimlane;horizontal=0;startSize=90;rounded=0;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#111111;swimlaneFillColor=#ffffff;strokeColor=#111111;strokeWidth=1.5;fontColor=#ffffff;fontFamily=Arial;fontSize=11;fontStyle=1;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="670" width="1240" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="s_db" value="SQLite Ledger&#xa;data/bea.db (8 Tables)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_store">
+          <mxGeometry x="120" y="20" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rag" value="Semantic Memory&#xa;ChromaDB (all-MiniLM-L6-v2)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_store">
+          <mxGeometry x="380" y="20" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s_vault" value="Biometric Vault&#xa;AES-256-GCM (*.enc, AAD)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_store">
+          <mxGeometry x="650" y="20" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s_media" value="Media, Reports &amp; Keys&#xa;id_cards/ · kyc_docs/ · runtime/" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#111111;strokeWidth=1.5;fontColor=#111111;fontFamily=Arial;fontSize=11;" vertex="1" parent="lane_store">
+          <mxGeometry x="990" y="20" width="220" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- CLEAN CORRIDOR CONNECTORS (exact math: lane x=40; c_mob abs x=160..750; c_adm abs x=800..1250) -->
+        <mxCell id="e1" value="Bearer JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.178;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_mob" target="r_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="REST / FormData" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.6271;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_mob" target="r_onb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Live Frames" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.95;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_mob" target="r_bio">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="235" />
+              <mxPoint x="798" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Officer RBAC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.7556;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_adm" target="r_led">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="tx_auth_token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_bio" target="r_led">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tier 2 -> Tier 3 in clear 80px corridor (y=390..470) -->
+        <mxCell id="e6" value="OCR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_onb" target="a_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="430" />
+              <mxPoint x="315" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="KYC / Risk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_onb" target="a_kyc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Enroll" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_onb" target="a_bio">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="635" y="430" />
+              <mxPoint x="798" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="1:1 Verify" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_bio" target="a_bio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="TTS / STT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#555555;strokeWidth=1.4;dashed=1;endArrow=open;endFill=0;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_onb" target="a_aud">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="657" y="410" />
+              <mxPoint x="1135" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Tier 2/3 -> Tier 4 outer & straight paths (zero overlaps!) -->
+        <mxCell id="e11" value="Users / Tx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_auth" target="s_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="410" />
+              <mxPoint x="40" y="410" />
+              <mxPoint x="40" y="640" />
+              <mxPoint x="260" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="Chunks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_kyc" target="s_rag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="512-d Enc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_bio" target="s_vault">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="PDFs / Reports" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;strokeColor=#111111;strokeWidth=1.5;endArrow=block;endFill=1;endSize=8;fontFamily=Arial;fontSize=10;fontColor=#111111;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_led" target="s_media">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="330" />
+              <mxPoint x="1350" y="735" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

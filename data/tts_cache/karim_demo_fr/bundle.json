@@ -1,0 +1,46 @@
+{
+  "user_id": "karim_demo_fr",
+  "first_name": "Karim",
+  "lang": "fr",
+  "intro": {
+    "text": "Bonjour Karim, merci pour vos documents. Passons rapidement à quelques questions de vérification.",
+    "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo_fr\\intro.mp3"
+  },
+  "questions": [
+    {
+      "id": "iq1",
+      "category": "birth_identity",
+      "text": "Pourriez-vous confirmer votre date et lieu de naissance, ou la date et le lieu d'émission de votre carte d'identité ?",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo_fr\\q1.mp3"
+    },
+    {
+      "id": "iq2",
+      "category": "residence_context",
+      "text": "Pouvez-vous nous donner le numéro de votre appartement et le nom de la rue de votre adresse de résidence ?",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo_fr\\q2.mp3"
+    },
+    {
+      "id": "iq3",
+      "category": "purpose_or_employment",
+      "text": "Quel est votre employeur et votre fonction actuelle, et quelle est la raison principale de l'ouverture de ce compte chez BEA ?",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo_fr\\q3.mp3"
+    }
+  ],
+  "acks": [
+    {
+      "turn": 1,
+      "text": "Merci Karim. Passons à la question suivante.",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo_fr\\ack_1.mp3"
+    },
+    {
+      "turn": 2,
+      "text": "Merci Karim. Voici la dernière question.",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo_fr\\ack_2.mp3"
+    },
+    {
+      "turn": 3,
+      "text": "Merci beaucoup Karim. Vos réponses sont enregistrées, nous finalisons votre vérification.",
+      "mp3_path": "c:\\Users\\omar\\OneDrive\\Desktop\\project\\hackathon\\bea_project\\data\\tts_cache\\karim_demo_fr\\ack_3.mp3"
+    }
+  ]
+}

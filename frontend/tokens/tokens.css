@@ -1,0 +1,185 @@
+/* ============================================================
+   iBank (BEA Mobile Frontend) — Design Tokens
+   Source: Visual sampling of 23 iBank Figma Community PNG mockups
+   (375x812 mobile frames; light theme primary + royal cobalt chrome)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ── Requested BEA Logo Brand Variables ────────────────── */
+  --color-primary: #0B367A;
+  --color-secondary: #13B8EE;
+  --color-background: #FFFFFF;
+  --color-background-light: #F4F9FC;
+  --color-text: #172B45;
+
+  /* ── Colors: Base ───────────────────────────────────────── */
+  --colors-base-white: #ffffff;
+  --colors-base-black: #000000;
+
+  /* ── Colors: Brand & Accent Primitives ─────────────────── */
+  --colors-brand-primary: var(--color-primary);
+  --colors-brand-secondary: #072454;
+  --colors-brand-hover: #0E4599;
+  --colors-brand-active: #08295E;
+  --colors-brand-halo: #D8F1FC;
+  --colors-brand-soft: var(--color-background-light);
+  --colors-brand-track: #144B9E;
+  --colors-brand-muted: #93D9F6;
+
+  --colors-accent-coral: #ff4267;
+  --colors-accent-sky: var(--color-secondary);
+  --colors-accent-azure: #5CD0F5;
+  --colors-accent-mint: #52d5ba;
+  --colors-accent-amber: #f7a219;
+  --colors-accent-gold: #fdd462;
+
+  /* ── Colors: Foreground (Semantic) ─────────────────────── */
+  --colors-fg-primary: var(--color-text);
+  --colors-fg-secondary: #56687E;
+  --colors-fg-tertiary: #7A8B9F;
+  --colors-fg-placeholder: #A7B5C6;
+  --colors-fg-inverse: #ffffff;
+  --colors-fg-disabled: #8A9BB0;
+  --colors-fg-brand: var(--color-primary);
+  --colors-fg-coral: #ff4267;
+  --colors-fg-success: #52d5ba;
+  --colors-fg-warning: #f7a219;
+  --colors-fg-sky: var(--color-secondary);
+
+  /* ── Colors: Background (Semantic) ─────────────────────── */
+  --colors-bg-primary: var(--color-background);
+  --colors-bg-subtle: var(--color-background-light);
+  --colors-bg-card: var(--color-background);
+  --colors-bg-muted: #DCE6F0;
+  --colors-bg-disabled: #E9F0F6;
+  --colors-bg-keypad: #D7E4F0;
+  --colors-bg-backdrop: #071A38;
+  --colors-bg-overlay: rgba(11, 54, 122, 0.48);
+  --colors-bg-brand-primary: var(--color-primary);
+  --colors-bg-brand-secondary: #072454;
+  --colors-bg-brand-hover: #0E4599;
+  --colors-bg-brand-active: #08295E;
+  --colors-bg-brand-halo: #D8F1FC;
+  --colors-bg-brand-soft: var(--color-background-light);
+  --colors-bg-brand-track: #144B9E;
+  --colors-bg-coral: #ff4267;
+  --colors-bg-sky: var(--color-secondary);
+  --colors-bg-azure: #5CD0F5;
+  --colors-bg-mint: #52d5ba;
+  --colors-bg-amber: #f7a219;
+
+  /* ── Colors: Border (Semantic) ─────────────────────────── */
+  --colors-border-primary: #C4D2E0;
+  --colors-border-secondary: #DCE6F0;
+  --colors-border-tertiary: #E5EFF7;
+  --colors-border-focus: var(--color-secondary);
+  --colors-border-brand: var(--color-primary);
+  --colors-border-error: #ff4267;
+  --colors-border-mint: #52d5ba;
+
+  /* ── Spacing ───────────────────────────────────────────── */
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-2-5: 10px;
+  --spacing-3: 12px;
+  --spacing-3-5: 14px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-9: 36px;
+  --spacing-10: 40px;
+  --spacing-11: 44px;
+  --spacing-12: 48px;
+  --spacing-14: 56px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-28: 112px;
+  --spacing-32: 128px;
+  --spacing-36: 144px;
+  --spacing-40: 160px;
+  --spacing-44: 176px;
+  --spacing-48: 192px;
+  --spacing-52: 208px;
+  --spacing-56: 224px;
+  --spacing-60: 240px;
+  --spacing-64: 256px;
+
+  /* ── Radius ────────────────────────────────────────────── */
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
+  --radius-full: 9999px;
+
+  /* ── Typography ────────────────────────────────────────── */
+  --font-family-headings: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-body: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --display-1-size: 26px;
+  --display-1-line-height: 34px;
+
+  --heading-1-size: 24px;
+  --heading-1-line-height: 32px;
+
+  --heading-2-size: 20px;
+  --heading-2-line-height: 28px;
+
+  --heading-3-size: 18px;
+  --heading-3-line-height: 24px;
+
+  --heading-4-size: 16px;
+  --heading-4-line-height: 22px;
+
+  --body-1-size: 15px;
+  --body-1-line-height: 22px;
+
+  --body-2-size: 14px;
+  --body-2-line-height: 20px;
+
+  --body-3-size: 13px;
+  --body-3-line-height: 18px;
+
+  --label-1-size: 12px;
+  --label-1-line-height: 16px;
+
+  --label-2-size: 11px;
+  --label-2-line-height: 14px;
+
+  --button-1-size: 16px;
+  --button-1-line-height: 22px;
+
+  --button-2-size: 14px;
+  --button-2-line-height: 20px;
+
+  /* ── Shadows ───────────────────────────────────────────── */
+  --shadow-none: none;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 4px 24px rgba(11, 54, 122, 0.08);
+  --shadow-tile: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-sheet: 0 -4px 30px rgba(0, 0, 0, 0.06);
+  --shadow-device: 0 24px 60px rgba(0, 0, 0, 0.40);
+
+  /* ── Icon Scales ───────────────────────────────────────── */
+  --icon-size-xs: 14px;
+  --icon-size-s: 18px;
+  --icon-size-m: 24px;
+  --icon-size-l: 28px;
+  --icon-stroke-xs: 1.5;
+  --icon-stroke-s: 1.75;
+  --icon-stroke-m: 2;
+
+  /* ── Responsive Phone Frame ────────────────────────────── */
+  --size-phone-h: min(812px, calc(100dvh - 32px));
+}
